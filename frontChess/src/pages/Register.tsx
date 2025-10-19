@@ -35,8 +35,8 @@ export const Register: React.FC = () => {
 
     setLoading(true);
     try {
-      // if VITE_API_URL is an empty string we should still fall back to localhost
-      const baseUrl = "http://localhost:3000";
+      // prefer VITE_API_URL, fallback to localhost for local dev
+      const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:3000";
       const res = await fetch(`${baseUrl.replace(/\/+$/, "")}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

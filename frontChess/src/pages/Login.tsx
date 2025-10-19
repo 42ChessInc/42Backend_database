@@ -40,8 +40,8 @@ export const Login: React.FC = () => {
     setLoading(true);
 
     try {
-      const baseUrl = "http://localhost:3000";
-      const res = await fetch(`${baseUrl}/auth/login`, {
+      const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:3000";
+      const res = await fetch(`${baseUrl.replace(/\/+$/, "")}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
